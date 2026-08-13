@@ -1,0 +1,19 @@
+datasource db {
+  provider = "sqlite"
+  url      = "file:./database.sqlite"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Ticket {
+  id              String   @id @default(uuid())
+  guildId         String
+  channelId       String   @unique
+  userId          String
+  ticketType      String
+  lastMessageAt   DateTime @default(now())
+  warningSent     Boolean  @default(false)
+  createdAt       DateTime @default(now())
+}
